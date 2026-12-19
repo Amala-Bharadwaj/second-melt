@@ -4,6 +4,8 @@ Second Melt is a furnace charge planner for aluminium recycling. You choose the 
 
 Live tool: https://amala-bharadwaj.github.io/second-melt/
 
+![Planning a 6061 charge from mixed scrap](gallery/01-plan-shop-scrap.png)
+
 ## Why this matters
 
 Making a tonne of primary aluminium emitted 14.8 tonnes of CO2e on global average in 2023, according to the International Aluminium Institute, while recycling emits about 0.6 tonnes. Remelting is cheap in carbon, but once iron, copper or zinc are in a melt they cannot practically be taken out again. A plant can only dilute them with clean primary metal. That is why so much wrought scrap ends up downcycled, and why the chemistry of the scrap, not its quantity, decides how much of it can go back into a demanding alloy.
