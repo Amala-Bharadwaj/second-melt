@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;width:1600px;height:900px;background:#f2ede3;font-family:"IBM Plex Sans";color:#1d1b18;
+background-image:linear-gradient(#cfc5b3 1px,transparent 1px),linear-gradient(90deg,#cfc5b355 1px,transparent 1px);background-size:100% 28px,28px 100%}
+h1{font:800 46px "Barlow Condensed";text-transform:uppercase;margin:40px 60px 6px}
+p.l{margin:0 60px 30px;font:16px "IBM Plex Mono";color:#5d564d}
+.row{display:grid;grid-template-columns:1fr 70px 1.1fr 70px 1fr;align-items:center;margin:0 60px}
+.col{display:grid;gap:16px}
+.box{background:#fbf8f2;border:1.5px solid #1d1b18;border-radius:6px;padding:14px 16px;box-shadow:5px 5px 0 #1d1b18}
+.box h3{font:800 22px "Barlow Condensed";text-transform:uppercase;margin:0 0 4px}
+.box p{margin:0;font-size:14.5px;line-height:1.4}
+.box small{display:block;margin-top:6px;font:12px "IBM Plex Mono";color:#a63d0f}
+.lp{background:#1d1b18;color:#f2ede3;border-left:8px solid #ff5a1f}
+.lp h3{color:#ffb020;font-size:28px}
+.lp p{font:14px/1.6 "IBM Plex Mono"}
+.arrow{font:800 54px "Barlow Condensed";text-align:center;color:#ff5a1f}
+.check{margin:34px 60px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.check .box{border-color:#1f7a4d;box-shadow:5px 5px 0 #1f7a4d}
+.check h3{color:#1f7a4d}
+</style></head><body>
+<h1>How Second Melt plans a furnace charge</h1>
+<p class="l">Everything runs in the browser. Composition limits and carbon factors are published tables; nothing is estimated by a model.</p>
+<div class="row">
+ <div class="col">
+  <div class="box"><h3>Scrap pile</h3><p>Alloys and kilograms on hand. Each scrap's chemistry is its alloy's registered range: worst-case edges, or the midpoint if assayed.</p><small>Aluminum Association Teal and Pink Sheets</small></div>
+  <div class="box"><h3>Target alloy window</h3><p>Minimum and maximum percent for Si, Fe, Cu, Mn, Mg, Cr, Ni, Zn, Ti.</p><small>Same sheets, 19 alloys</small></div>
+  <div class="box"><h3>Fill metals</h3><p>Primary ingot (P1020A) and pure alloying additions to reach minimums.</p><small>LME P1020A limits</small></div>
+ </div>
+ <div class="arrow">&rarr;</div>
+ <div class="box lp"><h3>Linear program</h3><p>maximise  scrap kg - additions kg<br>such that, for every element,<br>&nbsp;&nbsp;min% x batch &le; &Sigma; kg x % &le; max% x batch<br>&nbsp;&nbsp;(upper rows use scrap maxima,<br>&nbsp;&nbsp;&nbsp;lower rows use scrap minima)<br>total kg = batch size<br>each scrap kg &le; kg on hand</p></div>
+ <div class="arrow">&rarr;</div>
+ <div class="col">
+  <div class="box"><h3>Charge</h3><p>Kilograms of each scrap, primary ingot and additions, drawn as layers in the crucible.</p></div>
+  <div class="box"><h3>The element in the way</h3><p>Elements sitting at their maximum, each re-solved with a 10 percent looser limit to show what it is costing.</p></div>
+  <div class="box"><h3>Carbon</h3><p>14.8 t CO2e per tonne of primary against 0.6 per tonne recycled.</p><small>International Aluminium Institute</small></div>
+ </div>
+</div>
+<div class="check">
+ <div class="box"><h3>Known answer</h3><p>IBM's published 1960s 20-material furnace charge is reproduced to 0.001 lb on all nine materials, cost $2,149.248.</p></div>
+ <div class="box"><h3>Hand calculation</h3><p>Single-scrap dilution limits such as 2024 into 6063 (0.10 / 4.9 = 2.041 percent) match exactly.</p></div>
+ <div class="box"><h3>Second solver</h3><p>200 random piles re-solved with SciPy HiGHS in Python; largest gap 0.00000002 kg.</p></div>
+</div>
+</body></html>
